@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix SENDA — Moda, Bolsos, Calzado y Accesorios",
+  "description": "Tienda editorial contemporánea con colección de ropa, chaquetas, bolsos de piel, calzado y accesorios esenciales. Filtros por categoría, selector de variantes, bolsa lateral y proceso de pedido simulado. Que tenga la opción de ir subiendo fotos sin precios ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
