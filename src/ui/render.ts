@@ -84,7 +84,6 @@ export function renderHeader(): string {
         <nav class="header-nav" aria-label="Navegación principal">
           <a href="#lookbook" class="nav-link" data-action="scroll-to" data-target="lookbook">Lookbook</a>
           <a href="#edicion" class="nav-link" data-action="scroll-to" data-target="edicion">Edición</a>
-          <a href="#archivo" class="nav-link" data-action="scroll-to" data-target="archivo">Archivo</a>
           <a href="#contacto" class="nav-link" data-action="scroll-to" data-target="contacto">Contacto</a>
         </nav>
 
@@ -97,23 +96,13 @@ export function renderHeader(): string {
           >${icons.menu}</button>
           <button
             type="button"
-            class="btn btn-outline-dark btn-header"
+            class="btn btn-primary btn-header"
             data-action="open-share"
             aria-label="Compartir lookbook"
             title="Compartir"
           >
             ${icons.share}
             <span>Compartir</span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary btn-header"
-            data-action="open-upload"
-            aria-label="Subir foto"
-            title="Subir foto"
-          >
-            ${icons.upload}
-            <span>Subir foto</span>
           </button>
         </div>
       </div>
@@ -140,7 +129,7 @@ export function renderHero(state: AppState): string {
               <span>Ver lookbook</span>
               ${icons.arrowDown}
             </a>
-            <button type="button" class="text-link" data-action="open-upload">Añadir fotografía</button>
+            <button type="button" class="text-link" data-action="open-share">Compartir</button>
           </div>
         </div>
 
@@ -237,8 +226,7 @@ export function renderLookbookSection(state: AppState): string {
           ? `
         <div class="empty-state">
           <p class="empty-title">No hay fotos en esta categoría.</p>
-          <p class="empty-desc">Cambia el filtro o sube una nueva imagen sin precio al archivo.</p>
-          <button type="button" class="btn btn-primary" data-action="open-upload">Subir foto</button>
+          <p class="empty-desc">Prueba otra categoría para explorar el lookbook.</p>
         </div>`
           : `
         <div class="bento-grid ${state.category === 'calzado' ? 'bento-grid--calzado' : state.category === 'bufandas' ? 'bento-grid--bufandas' : state.category === 'bolsos' ? 'bento-grid--bolsos' : ''}" data-testid="lookbook-grid">
@@ -418,9 +406,7 @@ export function renderFooter(): string {
         <div class="footer-links">
           <a href="#lookbook" class="footer-link" data-action="scroll-to" data-target="lookbook">Lookbook</a>
           <a href="#edicion" class="footer-link" data-action="scroll-to" data-target="edicion">Edición</a>
-          <a href="#archivo" class="footer-link" data-action="scroll-to" data-target="archivo">Archivo</a>
           <button type="button" class="footer-link" data-action="open-share">Compartir</button>
-          <button type="button" class="footer-link" data-action="open-upload">Subir foto</button>
         </div>
       </div>
       <div class="footer-bottom">
@@ -517,20 +503,6 @@ export function renderLightbox(state: AppState): string {
                 ${icons.share}
                 <span>Compartir</span>
               </button>
-              ${
-                item.isUploaded
-                  ? `
-                <button
-                  type="button"
-                  class="btn btn-outline-dark"
-                  data-action="delete-look"
-                  data-look-id="${escapeHtml(item.id)}"
-                >
-                  ${icons.trash}
-                  <span>Eliminar</span>
-                </button>`
-                  : ''
-              }
               <button type="button" class="btn btn-primary" data-action="close-overlays">Cerrar</button>
             </div>
           </div>
@@ -855,10 +827,8 @@ export function renderMobileNav(): string {
         <ul class="mobile-nav-list">
           <li><a href="#lookbook" class="mobile-nav-link" data-action="scroll-to" data-target="lookbook" data-close-drawer="true">Lookbook</a></li>
           <li><a href="#edicion" class="mobile-nav-link" data-action="scroll-to" data-target="edicion" data-close-drawer="true">Edición</a></li>
-          <li><a href="#archivo" class="mobile-nav-link" data-action="scroll-to" data-target="archivo" data-close-drawer="true">Archivo</a></li>
           <li><a href="#contacto" class="mobile-nav-link" data-action="scroll-to" data-target="contacto" data-close-drawer="true">Contacto</a></li>
           <li><button type="button" class="mobile-nav-link" data-action="open-share">Compartir</button></li>
-          <li><button type="button" class="mobile-nav-link" data-action="open-upload">Subir foto</button></li>
         </ul>
       </nav>
     </div>

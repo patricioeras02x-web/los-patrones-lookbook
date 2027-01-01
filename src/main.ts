@@ -134,7 +134,6 @@ function renderOverlays(): void {
   if (!overlayRoot) return;
   overlayRoot.innerHTML = [
     renderLightbox(state),
-    renderUploadDrawer(state),
     renderShareDrawer(state),
     state.activeDrawer === 'mobile-nav' ? renderMobileNav() : '',
   ].join('');
@@ -153,7 +152,6 @@ function renderPage(): void {
       ${renderMarqueeDivider()}
       ${renderLookbookSection(state)}
       ${renderEditionBand()}
-      ${renderArchiveSection(state)}
     </main>
     ${renderFooter()}
   `;
@@ -695,11 +693,10 @@ document.addEventListener('click', (event) => {
       break;
     }
     case 'open-upload':
-      if (state.category !== 'todo') {
-        state.uploadCategory = state.category;
-      }
-      openDrawer('upload', actionEl);
-      break;
+    case 'delete-look':
+    case 'ask-clear-archive':
+    case 'confirm-clear-archive':
+      return;
     case 'open-share':
       openDrawer('share', actionEl, actionEl.dataset.lookId ?? null);
       break;
@@ -737,45 +734,6 @@ document.addEventListener('click', (event) => {
       renderOverlays();
       break;
     }
-    case 'clear-drafts':
-      revokeDraftUrls(state.uploadDrafts);
-      state.uploadDrafts = [];
-      state.uploadError = null;
-      renderOverlays();
-      break;
-    case 'delete-look': {
-      const lookId = actionEl.dataset.lookId;
-      if (!lookId) return;
-      void deleteUploadedPhoto(lookId).then(() => {
-        uploadedLooks = removeLookById(uploadedLooks, lookId);
-        state.items = mergeLookbookItems(uploadedLooks, LOOKBOOK_ITEMS);
-        if (state.activeLookId === lookId) closeOverlays();
-        updateLookbookAndArchive();
-        void refreshStorageUsage();
-        showToast('Foto eliminada del archivo.');
-      });
-      break;
-    }
-    case 'ask-clear-archive':
-      state.confirmClearOpen = true;
-      updateLookbookAndArchive();
-      break;
-    case 'cancel-clear-archive':
-      state.confirmClearOpen = false;
-      updateLookbookAndArchive();
-      break;
-    case 'confirm-clear-archive':
-      void clearAllUploadedPhotos().then(() => {
-        uploadedLooks = [];
-        state.items = [...LOOKBOOK_ITEMS];
-        state.category = 'todo';
-        state.visibleLimit = LOOKBOOK_PAGE_SIZE;
-        state.confirmClearOpen = false;
-        updateLookbookAndArchive();
-        void refreshStorageUsage();
-        showToast('Archivo propio vaciado.');
-      });
-      break;
     case 'close-overlays':
       closeOverlays();
       break;
@@ -902,11 +860,8 @@ window.addEventListener('offline', () => {
 registerServiceWorker();
 
 async function bootstrap(): Promise<void> {
+  state.items = [...LOOKBOOK_ITEMS];
   renderPage();
-  uploadedLooks = await loadLookbookUploads();
-  state.items = mergeLookbookItems(uploadedLooks, LOOKBOOK_ITEMS);
-  state.storageUsage = await estimateStorageUsage(uploadedLooks);
-  updateLookbookAndArchive();
 
   const hash = window.location.hash;
   if (hash.startsWith('#look-')) {
