@@ -27,7 +27,7 @@ export interface SharePayload {
 }
 
 export const PUBLIC_LOOKBOOK_URL =
-  'https://ais-pre-rk3w3h3u5copuhgllkea43-779337746507.europe-west3.run.app';
+  'https://los-patrones-lookbook.vercel.app';
 
 export function resolveShareUrl(currentHref?: string, hostname?: string): string {
   if (!currentHref) return PUBLIC_LOOKBOOK_URL;
